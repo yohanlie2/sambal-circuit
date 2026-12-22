@@ -1,0 +1,35 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: #123b3a; }
+body {
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  display: grid; place-items: center; min-height: 100vh; overflow: hidden;
+  background:
+    radial-gradient(900px 480px at 50% -10%, #2e7d74 0%, transparent 60%),
+    linear-gradient(180deg, #174f4b, #0c2b2e);
+}
+#stage { position: relative; width: min(1280px, 100vw); }
+canvas {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+  border-radius: 14px; box-shadow: 0 24px 70px rgba(0,0,0,.5), 0 0 0 4px rgba(255,214,120,.35);
+  background: #f7c873;
+}
+#hint {
+  margin: 10px 0 0; text-align: center; color: #ffe9bb; font-size: 15px;
+  letter-spacing: .04em; text-shadow: 0 1px 2px rgba(0,0,0,.6);
+}
+#touch {
+  position: absolute; inset: auto 14px 44px 14px; display: flex;
+  justify-content: space-between; pointer-events: none;
+}
+#touch button {
+  pointer-events: auto; width: 74px; height: 58px; border-radius: 16px;
+  border: 3px solid rgba(255,255,255,.75); background: rgba(12,43,46,.42);
+  color: #fff7df; font: 800 17px "Trebuchet MS", sans-serif; cursor: pointer;
+  opacity: 0; transition: opacity .2s;
+}
+#stage:hover #touch button, #touch button:focus-visible { opacity: .92; }
+@media (max-height: 760px) { #hint { display: none; } }
+body.shot { display: block; overflow: hidden; background: #f7c873; }
+body.shot #stage { width: 1280px; }
+body.shot canvas { border-radius: 0; box-shadow: none; }
+body.shot #hint, body.shot #touch { display: none; }
